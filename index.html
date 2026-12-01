@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#EDF1F6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E1626" media="(prefers-color-scheme: dark)">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Life XP">
+<title>Life XP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EDF1F6;--surface:#fff;--ink:#14213A;--muted:#566784;--line:#D5DDE8;--track:#E1E8F1;--on:#10192B;
+  --body:#F26B3F;--wealth:#F2B01E;--mind:#5B8DF5;--creativity:#C26BE6;
+  --display:"Lilita One","Trebuchet MS",system-ui,sans-serif;
+  --text:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0E1626;--surface:#17233A;--ink:#EAF0FA;--muted:#9FB0CB;--line:#27385B;--track:#22314F}
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.5 var(--text);
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.wrap{max-width:760px;margin:0 auto;padding:18px 16px 56px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.muted{color:var(--muted);font-size:.9rem;margin:4px 0 0}
+
+/* overall level: the main thing on screen */
+.hero{background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:22px 20px 20px}
+.lvrow{display:flex;align-items:center;gap:16px}
+.lvnum{font:400 4.6rem/.9 var(--display);min-width:1.1em;text-align:center}
+.lvrow p{margin:0}
+#title{font:400 1.5rem/1.1 var(--display)}
+.bar{height:14px;background:var(--track);border-radius:99px;overflow:hidden}
+.hero .bar{height:18px;margin-top:16px}
+.bar i{display:block;height:100%;width:0;background:var(--c,var(--ink));border-radius:99px;transition:width .5s ease}
+
+.day{margin:18px 4px 12px;font-weight:700}
+.pillars{display:grid;gap:12px}
+@media(min-width:700px){.pillars{grid-template-columns:1fr 1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-top:8px solid var(--c);border-radius:20px;padding:14px 16px 16px}
+.card header{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.ic{font-size:1.5rem}
+.card h2{margin:0;font:400 1.35rem/1 var(--display);flex:1}
+.lv{font:400 1.05rem/1 var(--display);background:var(--c);color:var(--on);padding:6px 12px;border-radius:99px}
+select{width:100%;margin:12px 0 10px;min-height:48px;font:600 1rem var(--text);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:0 12px}
+.check{width:100%;min-height:56px;border-radius:14px;border:2px solid var(--c);background:transparent;color:var(--ink);font:400 1.15rem var(--display);cursor:pointer;transition:transform .12s,background .2s}
+.check:active{transform:scale(.97)}
+.check[aria-pressed="true"]{background:var(--c);color:var(--on)}
+.streak{margin:10px 0 0;font-size:.9rem;color:var(--muted)}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--mind);outline-offset:2px}
+
+.how{margin-top:20px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:4px 16px}
+.how summary{min-height:48px;display:flex;align-items:center;font-weight:700;cursor:pointer}
+.how ul{margin:0 0 12px;padding-left:20px;color:var(--muted)}
+.how li{margin:6px 0}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.actions button{min-height:48px;padding:0 20px;border-radius:12px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);font:700 1rem var(--text);cursor:pointer}
+.actions .ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.note{margin:18px 4px 0;color:var(--muted);font-size:.9rem}
+
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;max-width:90vw;text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+.up{position:fixed;inset:0;background:rgba(10,16,30,.7);display:grid;place-items:center;padding:24px;z-index:10}
+.up[hidden]{display:none}
+.upcard{background:var(--surface);border-radius:28px;padding:28px 24px;text-align:center;max-width:340px;width:100%;animation:pop .35s ease}
+.upcard h2{margin:0 0 6px;font:400 2.4rem/1 var(--display)}
+.upcard p{margin:0 0 20px;color:var(--muted)}
+.upcard button{min-height:52px;width:100%;border-radius:14px;border:0;background:var(--ink);color:var(--bg);font:400 1.15rem var(--display);cursor:pointer}
+@keyframes pop{from{transform:scale(.85);opacity:0}to{transform:scale(1);opacity:1}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <section class="hero" aria-label="Overall level">
+    <div class="lvrow">
+      <span class="lvnum" id="olv">1</span>
+      <div><p id="title"></p><p class="muted" id="oinfo"></p></div>
+    </div>
+    <div class="bar" role="presentation"><i id="obar"></i></div>
+  </section>
+
+  <p class="day" id="today"></p>
+  <section class="pillars" id="pillars" aria-label="Daily habits"></section>
+
+  <details class="how">
+    <summary>How XP works</summary>
+    <ul>
+      <li>Each habit you finish gives 10 XP to its pillar.</li>
+      <li>Finish a pillar on back-to-back days and each streak day adds 2 more XP, up to 10 extra.</li>
+      <li>Finish all four in one day for a 20 XP bonus.</li>
+      <li>Pillar levels: level 2 at 25 XP, level 3 at 100, level 4 at 225, and it keeps getting harder.</li>
+      <li>Overall level uses your total XP: level 2 at 100, level 3 at 400, level 4 at 900.</li>
+    </ul>
+  </details>
+
+  <section class="actions">
+    <button id="copy">Copy my progress</button>
+    <button id="reset" class="ghost">Reset progress</button>
+  </section>
+  <p class="note">Demo version. Your progress is saved on this phone only.</p>
+</main>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<div class="up" id="up" hidden role="dialog" aria-modal="true" aria-labelledby="upt">
+  <div class="upcard"><h2 id="upt">Level up!</h2><p id="upd"></p><button id="upok">Keep going</button></div>
+</div>
+
+<script>
+const P=[
+  {id:'body',name:'Body',icon:'💪',habits:['Gym','Running','Swimming','Fighting','Calisthenics']},
+  {id:'wealth',name:'Wealth',icon:'💰',habits:['Coding','Studying markets','Content creation','Selling','Side project']},
+  {id:'mind',name:'Mind',icon:'🧠',habits:['Reading','Journaling','Brain games','Learning something new']},
+  {id:'creativity',name:'Creativity',icon:'🎨',habits:['Drawing','Designing','Cooking','Learning a useful skill']}
+];
+const TITLES=['Newcomer','Apprentice','Adventurer','Veteran','Legend'];
+const tier=L=>TITLES[Math.min(Math.floor((L-1)/2),4)];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const key=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const parseKey=k=>{const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};
+
+const fresh=()=>({v:1,habits:{body:'Running',wealth:'Coding',mind:'Reading',creativity:'Drawing'},log:{}});
+let state=load();
+function load(){try{const s=JSON.parse(localStorage.getItem('lifexp'));if(s&&s.habits&&s.log)return s}catch(e){}return fresh()}
+function save(){try{localStorage.setItem('lifexp',JSON.stringify(state))}catch(e){}}
+
+/* 10 XP per habit, +2 per streak day (max +10), +20 for a perfect day */
+function compute(log){
+  const todayK=key(new Date()),xp={},streak={};
+  P.forEach(p=>{xp[p.id]=0;streak[p.id]=0});
+  let bonus=0;
+  const days=Object.keys(log).sort();
+  if(days.length){
+    const end=parseKey(todayK);
+    for(let d=parseKey(days[0]);d<=end;d.setDate(d.getDate()+1)){
+      const k=key(d),row=log[k]||{};
+      let all=true;
+      P.forEach(p=>{
+        if(row[p.id]){streak[p.id]++;xp[p.id]+=10+Math.min(streak[p.id]-1,5)*2}
+        else{all=false;if(k!==todayK)streak[p.id]=0}
+      });
+      if(all)bonus+=20;
+    }
+  }
+  return {xp,streak,bonus,total:P.reduce((a,p)=>a+xp[p.id],0)+bonus};
+}
+function level(x){
+  const L=Math.floor(Math.sqrt(x/25))+1,lo=25*(L-1)**2,hi=25*L*L;
+  return {L,pct:(x-lo)/(hi-lo)*100,toNext:Math.ceil(hi-x)};
+}
+
+function render(){
+  const c=compute(state.log),todayK=key(new Date()),row=state.log[todayK]||{};
+  const o=level(c.total/4);
+  $('#olv').textContent=o.L;
+  $('#title').textContent=tier(o.L);
+  $('#obar').style.width=o.pct+'%';
+  $('#oinfo').textContent=c.total+' XP total, '+Math.ceil(o.toNext*4)+' to level '+(o.L+1);
+
+  const lg={...state.log};delete lg[todayK];
+  const gain=c.total-compute(lg).total,done=P.filter(p=>row[p.id]).length;
+  $('#today').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'})+
+    ': '+done+' of 4 done, +'+gain+' XP today'+(done===4?' (perfect day)':'');
+
+  $('#pillars').innerHTML=P.map(p=>{
+    const l=level(c.xp[p.id]),h=state.habits[p.id],list=p.habits.includes(h)?p.habits:[h,...p.habits];
+    return `<article class="card" style="--c:var(--${p.id})">
+      <header><span class="ic" aria-hidden="true">${p.icon}</span><h2>${p.name}</h2><span class="lv">Level ${l.L}</span></header>
+      <div class="bar" role="presentation"><i style="width:${l.pct}%"></i></div>
+      <p class="muted">${c.xp[p.id]} XP, ${l.toNext} to level ${l.L+1}</p>
+      <label class="sr" for="h-${p.id}">${p.name} habit</label>
+      <select id="h-${p.id}" data-habit="${p.id}">
+        ${list.map(x=>`<option${x===h?' selected':''}>${esc(x)}</option>`).join('')}
+        <option value="__custom">Write my own...</option>
+      </select>
+      <button class="check" data-check="${p.id}" aria-pressed="${!!row[p.id]}">${row[p.id]?'Done today. Tap to undo':'Mark as done'}</button>
+      <p class="streak">${c.streak[p.id]?c.streak[p.id]+'-day streak':'No streak yet. Start one today.'}</p>
+    </article>`;
+  }).join('');
+}
+
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),2200)}
+function levelUp(lines){$('#upd').textContent=lines.join(' ');$('#up').hidden=false;$('#upok').focus()}
+$('#upok').addEventListener('click',()=>{$('#up').hidden=true});
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-check]');
+  if(!b)return;
+  const id=b.dataset.check,k=key(new Date()),before=compute(state.log);
+  state.log[k]=state.log[k]||{};
+  state.log[k][id]=!state.log[k][id];
+  save();render();
+  if(!state.log[k][id])return;
+  const after=compute(state.log),lines=[];
+  const ob=level(before.total/4).L,oa=level(after.total/4).L;
+  if(oa>ob)lines.push('You reached overall level '+oa+', '+tier(oa)+'.');
+  P.forEach(p=>{const a=level(after.xp[p.id]).L;if(a>level(before.xp[p.id]).L)lines.push(p.name+' is now level '+a+'.')});
+  toast('+'+(after.total-before.total)+' XP'+(after.bonus>before.bonus?', perfect day bonus included':''));
+  if(lines.length)levelUp(lines);
+});
+document.addEventListener('change',e=>{
+  const s=e.target.closest('[data-habit]');
+  if(!s)return;
+  if(s.value==='__custom'){
+    const v=(prompt('Name your habit')||'').trim().slice(0,30);
+    if(v)state.habits[s.dataset.habit]=v;
+  }else state.habits[s.dataset.habit]=s.value;
+  save();render();
+});
+$('#reset').addEventListener('click',()=>{
+  if(confirm('Reset all progress? This cannot be undone.')){state=fresh();save();render()}
+});
+$('#copy').addEventListener('click',()=>{
+  const c=compute(state.log),o=level(c.total/4);
+  const text='Life XP: level '+o.L+' '+tier(o.L)+', '+c.total+' XP\n'+
+    P.map(p=>p.name+': level '+level(c.xp[p.id]).L+', '+c.streak[p.id]+'-day streak').join('\n');
+  if(navigator.clipboard)navigator.clipboard.writeText(text).then(()=>toast('Copied. Paste it in your group chat.'),()=>toast('Could not copy. Try again.'));
+  else toast('Copy is not supported in this browser.');
+});
+render();
+</script>
+</body>
+</html>
