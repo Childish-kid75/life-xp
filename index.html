@@ -1,1 +1,346 @@
 
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#EDF1F6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E1626" media="(prefers-color-scheme: dark)">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Life XP">
+<title>Life XP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#EDF1F6;--surface:#fff;--ink:#14213A;--muted:#566784;--line:#D5DDE8;--track:#E1E8F1;--on:#10192B;
+--body:#F26B3F;--wealth:#F2B01E;--mind:#5B8DF5;--creativity:#C26BE6;
+--display:"Lilita One","Trebuchet MS",system-ui,sans-serif;--text:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#0E1626;--surface:#17233A;--ink:#EAF0FA;--muted:#9FB0CB;--line:#27385B;--track:#22314F}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.5 var(--text);padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.wrap{max-width:760px;margin:0 auto;padding:18px 16px 56px}
+.muted{color:var(--muted);font-size:.9rem;margin:4px 0 0}
+.hero,.box,.card{background:var(--surface);border:1px solid var(--line)}
+.hero{border-radius:28px;padding:22px 20px 20px}
+.lvrow{display:flex;align-items:center;gap:16px}
+.lvnum{font:400 4.6rem/.9 var(--display);min-width:1.1em;text-align:center}
+.lvrow p{margin:0}
+#title{font:400 1.5rem/1.1 var(--display)}
+.bar{height:14px;background:var(--track);border-radius:99px;overflow:hidden}
+.hero .bar{height:18px;margin-top:16px}
+.bar i{display:block;height:100%;width:0;background:var(--c,var(--ink));border-radius:99px;transition:width .5s ease}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:16px}
+.tabs button{min-height:48px;padding:0;border-radius:14px;border:2px solid var(--line);background:transparent;color:var(--ink);font:400 .95rem var(--display);cursor:pointer}
+.tabs button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.day{margin:18px 4px 12px;font-weight:700}
+.routines,.pillars,.skills,.list{display:grid;gap:12px}
+.routines{margin-bottom:18px}
+@media(min-width:700px){.pillars,.skills{grid-template-columns:1fr 1fr}}
+.box{border-radius:16px;padding:12px 14px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.row h3,.rt h3{margin:0;font:400 1.15rem/1.1 var(--display)}
+.pill{padding:8px 16px;border-radius:99px;border:2px solid var(--line);font:400 1rem var(--display);color:var(--muted)}
+.pill.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.rt summary{cursor:pointer;min-height:48px;display:flex;align-items:center}
+.steps{list-style:none;margin:8px 0 4px;padding:0;display:grid;gap:8px}
+.chk{width:100%;min-height:48px;text-align:left;padding:0 14px;border-radius:12px;border:2px solid var(--line);background:transparent;color:var(--ink);font:600 1rem var(--text);cursor:pointer}
+.chk::before{content:"";display:inline-block;width:18px;height:18px;border-radius:6px;border:2px solid var(--muted);margin-right:10px;vertical-align:-4px}
+.chk[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.chk[aria-pressed="true"]::before{background:var(--bg);border-color:var(--bg)}
+.card{border-top:8px solid var(--c);border-radius:20px;padding:14px 16px 16px}
+.card header{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.card h2{margin:0;font:400 1.35rem/1.1 var(--display);flex:1}
+.lv{font:400 1.05rem/1 var(--display);background:var(--c);color:var(--on);padding:6px 12px;border-radius:99px;white-space:nowrap}
+.hrow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.hrow>span:first-child{font-weight:700;min-width:0}
+small{display:block;color:var(--muted);font-weight:400}
+.check{width:100%;min-height:52px;border-radius:14px;border:2px solid var(--c,var(--ink));background:transparent;color:var(--ink);font:400 1.1rem var(--display);cursor:pointer;transition:transform .12s,background .2s}
+.check:active{transform:scale(.97)}
+.check[aria-pressed="true"]{background:var(--c,var(--ink));color:var(--on)}
+.hrow .check,.row .check{width:auto;min-width:104px;min-height:48px;padding:0 14px;font-size:1rem}
+.amt{display:flex;align-items:center;gap:6px}
+.amt em{font-style:normal;color:var(--muted);font-size:.9rem}
+input,select{min-height:48px;font:600 1rem var(--text);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:0 12px;width:100%}
+.amt input{width:84px;text-align:center}
+.form{display:grid;gap:10px;margin:10px 0 12px}
+.tree{list-style:none;margin:16px 0 8px;padding:0}
+.tree li{display:flex;gap:12px;position:relative;padding-bottom:14px}
+.tree li:not(:last-child)::before{content:"";position:absolute;left:15px;top:32px;bottom:0;width:2px;background:var(--line)}
+.dot{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font:400 .95rem var(--display);border:2px solid var(--line);background:var(--surface)}
+.done .dot{background:var(--mind);border-color:var(--mind);color:var(--on)}
+.cur .dot{border-color:var(--ink)}
+.lock{opacity:.6}
+.link{background:none;border:0;padding:0;font:700 1rem/1.3 var(--text);color:var(--ink);text-align:left;cursor:pointer}
+.small{min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--muted);font:600 .9rem var(--text);cursor:pointer}
+.sec{margin:0 0 4px;font:400 1.35rem/1.1 var(--display)}
+.addrow{display:flex;gap:8px;margin-top:10px}
+.addrow input{flex:1;min-width:0}
+.addrow button{flex:none;min-height:48px;padding:0 20px;border-radius:12px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);font:700 1rem var(--text);cursor:pointer}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 6px}
+.chip{min-height:40px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 .9rem var(--text);cursor:pointer}
+.big{text-align:center;padding:20px 14px}
+.big b{display:block;font:400 4rem/1 var(--display)}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--mind);outline-offset:2px}
+.how{margin-top:20px}
+.how summary{min-height:48px;display:flex;align-items:center;font-weight:700;cursor:pointer}
+.how ul{margin:0 0 12px;padding-left:20px;color:var(--muted)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.actions button{min-height:48px;padding:0 20px;border-radius:12px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);font:700 1rem var(--text);cursor:pointer}
+.actions .ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.note{margin:18px 4px 0;color:var(--muted);font-size:.9rem}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;max-width:90vw;text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+.up{position:fixed;inset:0;background:rgba(10,16,30,.7);display:grid;place-items:center;padding:24px;z-index:10}
+.upcard{background:var(--surface);border-radius:28px;padding:28px 24px;text-align:center;max-width:340px;width:100%;animation:pop .35s ease}
+.upcard h2{margin:0 0 8px;font:400 2.4rem/1 var(--display)}
+.upcard p{margin:0 0 20px;color:var(--muted)}
+.upcard button{min-height:52px;width:100%;border-radius:14px;border:0;background:var(--ink);color:var(--bg);font:400 1.15rem var(--display);cursor:pointer}
+@keyframes pop{from{transform:scale(.85);opacity:0}to{transform:scale(1);opacity:1}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<section class="hero" aria-label="Overall level">
+  <div class="lvrow"><span class="lvnum" id="olv">1</span><div><p id="title"></p><p class="muted" id="oinfo"></p></div></div>
+  <div class="bar" role="presentation"><i id="obar"></i></div>
+</section>
+<nav class="tabs" aria-label="Views">
+  <button data-tab="today" aria-pressed="true">Today</button>
+  <button data-tab="habits" aria-pressed="false">Habits</button>
+  <button data-tab="skills" aria-pressed="false">Skills</button>
+  <button data-tab="rewards" aria-pressed="false">Rewards</button>
+</nav>
+
+<section id="vt">
+  <p class="day" id="today"></p>
+  <div class="routines" id="routines"></div>
+  <div class="pillars" id="pillars"></div>
+  <section class="box" aria-labelledby="sh" style="margin-top:18px">
+    <h2 class="sec" id="sh">Bad habits today</h2>
+    <p class="muted">Be honest, not harsh. Writing it down helps you spot patterns. Logging one costs no XP.</p>
+    <div class="addrow"><input id="bn" maxlength="60" placeholder="What happened? e.g. scrolled late at night" aria-label="Bad habit that happened today"><button id="badd">Add</button></div>
+    <div id="slipbody"></div>
+  </section>
+  <details class="how box"><summary>How XP works</summary><ul>
+    <li>Each habit gives its XP to its pillar when done. Habits with a goal count once you reach the goal.</li>
+    <li>A routine counts as done at 80% of its steps: 15 XP. A productive day (3 or more habits): 20 XP.</li>
+    <li>Those three have streaks. Each streak day adds 2 XP, up to 10 extra.</li>
+    <li>Skills: 5 XP per practice session, 25 XP per unlocked node.</li>
+    <li>Bad habits you log never cost XP. Honest logs are worth more than a perfect-looking score.</li>
+    <li>Pillar levels: 2 at 25 XP, 3 at 100, 4 at 225. Overall: 2 at 100 total XP, 3 at 400, 4 at 900.</li>
+  </ul></details>
+</section>
+
+<section id="vh" hidden>
+  <p class="day">Add your own habits. They show up on Today on the days you choose.</p>
+  <div class="box"><div class="form">
+    <input id="hn" maxlength="40" placeholder="Habit name" aria-label="Habit name">
+    <select id="hp" aria-label="Pillar"><option value="body">Body</option><option value="wealth">Wealth</option><option value="mind">Mind</option><option value="creativity">Creativity</option></select>
+    <select id="hd" aria-label="Difficulty"><option value="5">Easy, 5 XP</option><option value="10" selected>Medium, 10 XP</option><option value="20">Hard, 20 XP</option></select>
+    <select id="hs" aria-label="Schedule"><option value="all">Every day</option><option value="wk">Weekdays</option><option value="mwf">Mon, Wed, Fri</option><option value="we">Weekends</option></select>
+    <input id="ht" type="number" min="0" step="any" inputmode="decimal" placeholder="Goal number (optional), like 3" aria-label="Goal">
+    <input id="hu" maxlength="12" placeholder="Unit for the goal, like litres" aria-label="Unit">
+    <div class="actions" style="margin:0"><button id="hadd">Add habit</button></div>
+  </div></div>
+  <p class="day">Your habits</p>
+  <div class="list" id="hlist"></div>
+</section>
+
+<section id="vs" hidden>
+  <p class="day">Practise a skill to unlock its next node. Tap a milestone to rename it.</p>
+  <div class="skills" id="skills"></div>
+  <div class="actions"><button id="addskill">Add a skill</button></div>
+</section>
+
+<section id="vr" hidden><div id="rewards"></div></section>
+
+<section class="actions"><button id="copy">Copy my progress</button><button id="reset" class="ghost">Reset progress</button></section>
+<p class="note">Demo version. Your progress is saved on this phone only.</p>
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
+<div class="up" id="up" hidden role="dialog" aria-modal="true" aria-labelledby="upt"><div class="upcard"><h2 id="upt">Level up!</h2><p id="upd"></p><button id="upok">Keep going</button></div></div>
+
+<script>
+const P=[{id:'body',name:'Body',icon:'💪'},{id:'wealth',name:'Wealth',icon:'💰'},{id:'mind',name:'Mind',icon:'🧠'},{id:'creativity',name:'Creativity',icon:'🎨'}];
+const R=[{id:'morning',name:'Morning routine',xp:15},{id:'night',name:'Night routine',xp:15},{id:'productive',name:'Productive day',xp:20}];
+const MIN=3,RP=.8,TH=[3,7,15,30,60];
+const DAYS={all:null,wk:[1,2,3,4,5],mwf:[1,3,5],we:[0,6]};
+const GEN=['Getting started','Building the basics','Practising regularly','Getting good','Mastering it'];
+const TITLES=['Newcomer','Apprentice','Adventurer','Veteran','Legend'];
+const tier=L=>TITLES[Math.min(Math.floor((L-1)/2),4)];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const key=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const parseKey=k=>{const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};
+const uid=()=>'x'+Math.random().toString(36).slice(2,8);
+const mkS=(name,nodes)=>({id:uid(),name,nodes:nodes||GEN.slice(),dates:[]});
+const mkH=(name,pillar,xp,days,target,unit)=>({id:uid(),name,pillar,xp,days,target:target||0,unit:unit||''});
+const fresh=()=>({v:3,log:{},
+  habits:[mkH('Outdoor workout','body',20,DAYS.all),mkH('10,000 steps','body',10,DAYS.all,10000,'steps'),mkH('Drink water','body',10,DAYS.all,3,'litres'),mkH('Sleep','body',10,DAYS.all,8,'hours'),
+    mkH('Deep work block','wealth',20,DAYS.wk,90,'min'),mkH('Python practice','wealth',10,DAYS.all),
+    mkH('Read','mind',10,DAYS.all),mkH('Journal 5 daily wins','mind',10,DAYS.all),mkH('Write what I learn','mind',10,DAYS.all),mkH('Meditate or breathe','mind',10,DAYS.all,10,'min'),
+    mkH('Creative time','creativity',10,DAYS.all,20,'min')],
+  routines:{morning:['Protect the first 30 minutes','Drink water','Make my bed','Get sunlight and fresh air','Move my body','Hygiene and grooming','Nutrient-dense breakfast','Train my mind','Set my daily priorities'],
+    night:['Plan for tomorrow','Reflect','Disconnect','Breathe','Read']},
+  skills:[mkS('Coding (Python)',['Variables and loops','Functions','A small project','Push it to GitHub','Ship a web app']),
+    mkS('Networking',['IP addressing basics','Switching and VLANs','Routing','Finish a Packet Tracer lab','Finish the course']),
+    mkS('Markets',['Learn the basics','Read charts','Keep a trading journal','Backtest a strategy','Review a full month']),
+    mkS('Calisthenics',['Solid push-ups','First pull-up','Dips','Wall handstand','Muscle-up'])],
+  reward:{rate:.5,cap:90,spent:{},treats:[{id:'t1',name:'CODM match',min:20},{id:'t2',name:'Anime episode',min:25},{id:'t3',name:'The Office episode',min:22}]}});
+let state=load(),tab='today';const open={};
+function load(){
+  try{const s=JSON.parse(localStorage.getItem('lifexp3'));if(s&&Array.isArray(s.habits))return s}catch(e){}
+  const n=fresh();
+  try{const o=JSON.parse(localStorage.getItem('lifexp'));if(o&&Array.isArray(o.skills))n.skills=o.skills}catch(e){}
+  return n;
+}
+function save(){try{localStorage.setItem('lifexp3',JSON.stringify(state))}catch(e){}}
+save();
+
+const done=(x,v)=>x.target?(+v||0)>=x.target:!!v;
+const rdone=(st,id,row)=>((row.m&&row.m[id])||[]).length>=Math.ceil(st.routines[id].length*RP);
+function compute(st){
+  const T=key(new Date()),xp={},s={morning:0,night:0,productive:0};
+  P.forEach(p=>xp[p.id]=0);let extra=0;
+  const days=Object.keys(st.log).sort();
+  if(days.length){
+    const end=parseKey(T);
+    for(let d=parseKey(days[0]);d<=end;d.setDate(d.getDate()+1)){
+      const k=key(d),row=st.log[k]||{},h=row.h||{};let n=0;
+      st.habits.forEach(x=>{if(done(x,h[x.id])){xp[x.pillar]+=x.xp;n++}});
+      const f={morning:rdone(st,'morning',row),night:rdone(st,'night',row),productive:n>=MIN};
+      R.forEach(r=>{if(f[r.id]){s[r.id]++;extra+=r.xp+Math.min(s[r.id]-1,5)*2}else if(k!==T)s[r.id]=0});
+    }
+  }
+  let sk=0;const nodes={};
+  st.skills.forEach(x=>{const n=x.dates.length,u=TH.filter(t=>n>=t).length;nodes[x.id]=u;sk+=5*n+25*u});
+  return {xp,s,nodes,total:P.reduce((a,p)=>a+xp[p.id],0)+extra+sk};
+}
+const noToday=st=>{const t=key(new Date()),l={...st.log};delete l[t];return {...st,log:l,skills:st.skills.map(x=>({...x,dates:x.dates.filter(d=>d!==t)}))}};
+function level(x){const L=Math.floor(Math.sqrt(x/25))+1,lo=25*(L-1)**2,hi=25*L*L;return {L,pct:(x-lo)/(hi-lo)*100,toNext:Math.ceil(hi-x)}}
+function freeTime(c){
+  const t=key(new Date()),r=state.reward,gain=c.total-compute(noToday(state)).total;
+  const earned=Math.min(r.cap,Math.floor(gain*r.rate)),spent=r.spent[t]||0;
+  return {gain,earned,spent,left:Math.max(0,earned-spent)};
+}
+const schedName=d=>d==null?'Every day':({wk:'Weekdays',mwf:'Mon, Wed, Fri',we:'Weekends'}[Object.keys(DAYS).find(k=>JSON.stringify(DAYS[k])===JSON.stringify(d))]||'Custom days');
+
+function hrow(x,h){
+  const v=h[x.id],d=done(x,v);
+  return `<div class="hrow"><span>${esc(x.name)}<small>${x.xp} XP${x.target?', goal '+x.target+' '+esc(x.unit):''}</small></span>`+
+    (x.target?`<span class="amt"><input type="number" min="0" step="any" inputmode="decimal" aria-label="${esc(x.name)}" data-amt="${x.id}" value="${v||''}"><em>${d?'✓ ':''}${esc(x.unit)}</em></span>`
+    :`<button class="check" data-hchk="${x.id}" aria-pressed="${d}">${d?'Done':'Mark done'}</button>`)+`</div>`;
+}
+function render(){
+  const c=compute(state),T=key(new Date()),row=state.log[T]||{},h=row.h||{},dow=new Date().getDay(),o=level(c.total/4),ft=freeTime(c);
+  const n=state.habits.filter(x=>done(x,h[x.id])).length;
+  $('#olv').textContent=o.L;$('#title').textContent=tier(o.L);$('#obar').style.width=o.pct+'%';
+  $('#oinfo').textContent=c.total+' XP total, '+Math.ceil(o.toNext*4)+' to level '+(o.L+1);
+  document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===tab));
+  ['t:today','h:habits','s:skills','r:rewards'].forEach(p=>{const [i,t]=p.split(':');$('#v'+i).hidden=tab!==t});
+  $('#today').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'})+': '+n+' habits done, +'+ft.gain+' XP today';
+
+  $('#routines').innerHTML=['morning','night'].map(id=>{
+    const r=R.find(x=>x.id===id),steps=state.routines[id],m=(row.m&&row.m[id])||[],need=Math.ceil(steps.length*RP),st=c.s[id];
+    return `<details class="box rt" data-rt="${id}"${open[id]?' open':''}><summary><div><h3>${r.name}</h3><p class="muted">${st?'🔥 '+st+'-day streak':'No streak yet'}, ${m.length} of ${steps.length} steps${m.length>=need?', done':', need '+need}</p></div></summary>
+      <ul class="steps">${steps.map((s,i)=>`<li><button class="chk" data-step="${id}:${i}" aria-pressed="${m.includes(i)}">${esc(s)}</button></li>`).join('')}</ul></details>`;
+  }).join('')+(()=>{const ok=n>=MIN,st=c.s.productive;
+    return `<div class="box row"><div><h3>Productive day</h3><p class="muted">${st?'🔥 '+st+'-day streak':'No streak yet'}, ${n} of ${MIN} habits today</p></div><span class="pill${ok?' on':''}">${ok?'Done':'Open'}</span></div>`})();
+
+  $('#pillars').innerHTML=P.map(p=>{
+    const l=level(c.xp[p.id]),due=state.habits.filter(x=>x.pillar===p.id&&(x.days==null||x.days.includes(dow)||done(x,h[x.id])));
+    return `<article class="card" style="--c:var(--${p.id})"><header><span aria-hidden="true">${p.icon}</span><h2>${p.name}</h2><span class="lv">Level ${l.L}</span></header>
+      <div class="bar" role="presentation"><i style="width:${l.pct}%"></i></div><p class="muted">${c.xp[p.id]} XP, ${l.toNext} to level ${l.L+1}</p>
+      ${due.length?due.map(x=>hrow(x,h)).join(''):'<p class="muted">Nothing scheduled today.</p>'}</article>`;
+  }).join('');
+
+  $('#hlist').innerHTML=state.habits.map(x=>`<div class="box row"><div><h3>${esc(x.name)}</h3><p class="muted">${P.find(p=>p.id===x.pillar).name}, ${x.xp} XP, ${schedName(x.days)}${x.target?', goal '+x.target+' '+esc(x.unit):''}</p></div><button class="small" data-rm="${x.id}">Remove</button></div>`).join('')||'<p class="muted">No habits yet. Add one above.</p>';
+
+  $('#skills').innerHTML=state.skills.map(x=>{
+    const k=x.dates.length,u=c.nodes[x.id],did=x.dates.includes(T);
+    return `<article class="card" style="--c:var(--mind)"><header><h2>${esc(x.name)}</h2><span class="lv">${k} sessions</span></header>
+      <button class="check" data-practice="${x.id}" aria-pressed="${did}">${did?'Practised today. Tap to undo':'Log practice today'}</button>
+      <ol class="tree">${x.nodes.map((t,i)=>{const s=i<u?'done':i===u?'cur':'lock';
+        return `<li class="${s}"><span class="dot">${s==='done'?'✓':i+1}</span><div><button class="link" data-edit="${x.id}:${i}">${esc(t)}</button><small>${s==='done'?'Unlocked':s==='cur'?k+' of '+TH[i]+' sessions':TH[i]+' sessions to unlock'}</small></div></li>`}).join('')}</ol>
+      <button class="small" data-del="${x.id}">Remove skill</button></article>`;
+  }).join('');
+
+  const bad=row.bad||[],wkc={},mc={};
+  for(let i=0;i<30;i++){const d=new Date();d.setDate(d.getDate()-i);((state.log[key(d)]||{}).bad||[]).forEach(s=>{mc[s]=(mc[s]||0)+1;if(i<7)wkc[s]=(wkc[s]||0)+1})}
+  const common=Object.entries(mc).filter(([s])=>!bad.includes(s)).sort((a,b)=>b[1]-a[1]).slice(0,6),week=Object.entries(wkc).sort((a,b)=>b[1]-a[1]).slice(0,3);
+  $('#slipbody').innerHTML=(common.length?`<div class="chips">${common.map(([s])=>`<button class="chip" data-badq="${esc(s)}">${esc(s)}</button>`).join('')}</div>`:'')+
+    bad.map((s,i)=>`<div class="hrow"><span>${esc(s)}</span><button class="small" data-brm="${i}">Remove</button></div>`).join('')+
+    (bad.length?'':'<p class="muted">Nothing logged today.</p>')+
+    (week.length?`<p class="muted">Last 7 days: ${week.map(([s,k])=>esc(s)+' x'+k).join(', ')}</p>`:'');
+  const r=state.reward;
+  $('#rewards').innerHTML=`<div class="box big"><p class="muted" style="margin:0">Free time left today</p><b>${ft.left} min</b>
+    <p class="muted">Earned ${ft.earned} of ${r.cap} max, spent ${ft.spent}. Resets tomorrow.</p></div>
+    <p class="note">Rate: 1 XP earns ${r.rate} min. Daily cap: ${r.cap} min. <button class="small" data-rate="1">Change</button></p>
+    <p class="day">Treats</p><div class="list">${r.treats.map(t=>`<div class="box row"><div><h3>${esc(t.name)}</h3><button class="link" data-tmin="${t.id}">${t.min} min</button></div>
+      <div><button class="check" style="--c:var(--ink)" data-spend="${t.id}"${ft.left<t.min?' disabled':''}>Spend</button> <button class="small" data-trm="${t.id}">Remove</button></div></div>`).join('')}</div>
+    <div class="actions"><button id="addtreat">Add a treat</button></div><p class="note">Spend only after you earn it, then actually take the break. It works on the honour system.</p>`;
+}
+
+function toast(m){const e=$('#toast');e.textContent=m;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('show'),2200)}
+function levelUp(l){$('#upd').textContent=l.join(' ');$('#up').hidden=false;$('#upok').focus()}
+$('#upok').addEventListener('click',()=>{$('#up').hidden=true});
+function act(fn){
+  const b=compute(state);fn();save();render();
+  const a=compute(state),g=a.total-b.total,L=[];
+  if(g<=0)return;
+  toast('+'+g+' XP');
+  const ob=level(b.total/4).L,oa=level(a.total/4).L;
+  if(oa>ob)L.push('Overall level '+oa+', '+tier(oa)+'.');
+  P.forEach(p=>{const x=level(a.xp[p.id]).L;if(x>level(b.xp[p.id]).L)L.push(p.name+' is now level '+x+'.')});
+  state.skills.forEach(s=>{if(a.nodes[s.id]>b.nodes[s.id])L.push(s.name+': '+s.nodes[a.nodes[s.id]-1]+' unlocked.')});
+  if(L.length)levelUp(L);
+}
+const today=()=>{const t=key(new Date());state.log[t]=state.log[t]||{};return state.log[t]};
+const num=(m,d)=>{const v=parseFloat(prompt(m,d));return isNaN(v)?null:v};
+
+document.addEventListener('toggle',e=>{if(e.target.dataset&&e.target.dataset.rt)open[e.target.dataset.rt]=e.target.open},true);
+document.addEventListener('click',e=>{
+  const g=a=>e.target.closest('['+a+']'),t=key(new Date());let b;
+  if(b=g('data-tab')){tab=b.dataset.tab;render()}
+  else if(b=g('data-hchk')){act(()=>{const r=today();r.h=r.h||{};r.h[b.dataset.hchk]=r.h[b.dataset.hchk]?0:1})}
+  else if(b=g('data-step')){const [id,i]=b.dataset.step.split(':');act(()=>{const r=today();r.m=r.m||{};const a=r.m[id]=r.m[id]||[],j=a.indexOf(+i);j<0?a.push(+i):a.splice(j,1)})}
+  else if(b=g('data-practice')){act(()=>{const s=state.skills.find(x=>x.id===b.dataset.practice),i=s.dates.indexOf(t);i<0?s.dates.push(t):s.dates.splice(i,1)})}
+  else if(b=g('data-edit')){const [id,i]=b.dataset.edit.split(':'),s=state.skills.find(x=>x.id===id),v=(prompt('Milestone',s.nodes[i])||'').trim().slice(0,40);if(v){s.nodes[i]=v;save();render()}}
+  else if(b=g('data-del')){const s=state.skills.find(x=>x.id===b.dataset.del);if(confirm('Remove '+s.name+' and its progress?')){state.skills=state.skills.filter(x=>x!==s);save();render()}}
+  else if(b=g('data-rm')){const x=state.habits.find(y=>y.id===b.dataset.rm);if(confirm('Remove '+x.name+'? Its past XP goes with it.')){state.habits=state.habits.filter(y=>y!==x);save();render()}}
+  else if(b=g('data-spend')){const x=state.reward.treats.find(y=>y.id===b.dataset.spend);state.reward.spent[t]=(state.reward.spent[t]||0)+x.min;save();render();toast('Enjoy your '+x.min+' minutes')}
+  else if(b=g('data-tmin')){const x=state.reward.treats.find(y=>y.id===b.dataset.tmin),v=num('Minutes for '+x.name,x.min);if(v&&v>0){x.min=Math.round(v);save();render()}}
+  else if(b=g('data-trm')){state.reward.treats=state.reward.treats.filter(y=>y.id!==b.dataset.trm);save();render()}
+  else if(b=g('data-rate')){const r=num('Minutes of free time per 1 XP (for example 0.5)',state.reward.rate),c=num('Most free time per day, in minutes',state.reward.cap);
+    if(r&&r>=.1&&r<=2)state.reward.rate=r;if(c&&c>=10&&c<=300)state.reward.cap=Math.round(c);save();render()}
+  else if(e.target.id==='badd'||(b=g('data-badq'))){
+    const v=b&&b.dataset?b.dataset.badq:$('#bn').value.trim().slice(0,60);
+    if(!v){toast('Write what happened first.');return}
+    const r=today();r.bad=r.bad||[];r.bad.push(v);$('#bn').value='';save();render();toast('Logged. Tomorrow is a fresh start.')}
+  else if(b=g('data-brm')){const r=today();(r.bad||[]).splice(+b.dataset.brm,1);save();render()}
+  else if(e.target.id==='addtreat'){const n=(prompt('Name your treat')||'').trim().slice(0,30),m=n&&num('How many minutes does it take?',20);if(n&&m>0){state.reward.treats.push({id:uid(),name:n,min:Math.round(m)});save();render()}}
+  else if(e.target.id==='addskill'){if(state.skills.length>=8){toast('You can have up to 8 skills.');return}const v=(prompt('Name your skill')||'').trim().slice(0,30);if(v){state.skills.push(mkS(v));save();render()}}
+  else if(e.target.id==='hadd'){const n=$('#hn').value.trim(),tg=parseFloat($('#ht').value)||0;if(!n){toast('Give the habit a name first.');return}
+    state.habits.push(mkH(n,$('#hp').value,+$('#hd').value,DAYS[$('#hs').value],tg,tg?$('#hu').value.trim():''));
+    $('#hn').value=$('#ht').value=$('#hu').value='';save();render();toast('Habit added. Find it on Today.')}
+});
+document.addEventListener('change',e=>{
+  const a=e.target.closest('[data-amt]');
+  if(a)act(()=>{const r=today();r.h=r.h||{};r.h[a.dataset.amt]=Math.max(0,parseFloat(a.value)||0)});
+});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='bn')$('#badd').click()});
+$('#reset').addEventListener('click',()=>{if(confirm('Reset all progress? This cannot be undone.')){state=fresh();save();render()}});
+$('#copy').addEventListener('click',()=>{
+  const c=compute(state),o=level(c.total/4);
+  const text='Life XP: level '+o.L+' '+tier(o.L)+', '+c.total+' XP\n'+R.map(r=>r.name+' streak: '+c.s[r.id]+' days').join('\n')+'\n'+P.map(p=>p.name+': level '+level(c.xp[p.id]).L).join('\n');
+  if(navigator.clipboard)navigator.clipboard.writeText(text).then(()=>toast('Copied. Paste it in your group chat.'),()=>toast('Could not copy. Try again.'));
+  else toast('Copy is not supported in this browser.');
+});
+render();
+</script>
+</body>
+</html>
